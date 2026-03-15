@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="tr" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amine Yapı İnşaat</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800;900&amp;family=DM+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ['Playfair Display', 'serif'],
+        body: ['DM Sans', 'sans-serif']
+      }
+    }
+  }
+}
+</script>
+  <style>
+html, body { height: 100%; margin: 0; }
+
+.app-wrapper {
+  height: 100%;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Animated gradient background for hero */
+.hero-bg {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 40%, #0f172a 100%);
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(ellipse at 30% 50%, rgba(202,138,4,0.08) 0%, transparent 50%),
+              radial-gradient(ellipse at 70% 20%, rgba(202,138,4,0.05) 0%, transparent 40%);
+  animation: heroShimmer 12s ease-in-out infinite alternate;
+}
+@keyframes heroShimmer {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(3%, 2%) rotate(1deg); }
+}
+
+/* Grid pattern overlay */
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(202,138,4,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(202,138,4,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Floating geometric shapes */
+.geo-shape {
+  position: absolute;
+  border: 1px solid rgba(202,138,4,0.1);
+  animation: floatGeo 20s ease-in-out infinite;
+}
+@keyframes floatGeo {
+  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+  50% { transform: translateY(-30px) rotate(45deg); opacity: 0.6; }
+}
+
+/* Staggered reveal animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Service card hover */
+.service-card {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+}
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px rgba(202,138,4,0.15);
+}
+
+/* Project card */
+.project-card {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.project-card:hover {
+  transform: scale(1.03);
+}
+.project-card:hover .project-overlay {
+  opacity: 1;
+}
+.project-overlay {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+/* Stats counter animation */
+.stat-number {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Gold line accent */
+.gold-line {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #ca8a04, #fbbf24);
+}
+
+/* Navbar */
+.nav-glass {
+  backdrop-filter: blur(20px);
+  background: rgba(15, 23, 42, 0.85);
+  border-bottom: 1px solid rgba(202,138,4,0.1);
+  transition: all 0.3s ease;
+}
+.nav-glass.scrolled {
+  background: rgba(15, 23, 42, 0.95);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+}
+
+/* Mobile menu */
+.mobile-menu {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mobile-menu.open {
+  max-height: 400px;
+}
+
+/* Button shine effect */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -100%;
+  width: 60%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+}
+.btn-shine:hover::after {
+  left: 120%;
+}
+
+/* Section backgrounds */
+.section-dark { background: #0f172a; }
+.section-darker { background: #080e1a; }
+.section-slate { background: #0d1524; }
+
+/* Scroll indicator */
+.scroll-indicator {
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); opacity: 0.6; }
+  50% { transform: translateY(10px); opacity: 1; }
+}
+
+/* Toast */
+.toast-msg {
+  animation: toastIn 0.4s ease, toastOut 0.4s ease 2.6s forwards;
+}
+@keyframes toastIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes toastOut { from { opacity: 1; } to { opacity: 0; } }
+</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div class="app-wrapper font-body text-gray-200" id="appWrapper">
+   <!-- Navbar -->
+   <nav class="nav-glass fixed top-0 left-0 w-full z-50" id="navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex items-center justify-between h-16 sm:h-20">
+      <a href="#hero" class="flex items-center gap-2 sm:gap-3 group">
+       <div class="w-9 h-9 sm:w-11 sm:h-11 bg-gradient-to-br from-yellow-500 to-amber-700 rounded-lg flex items-center justify-center font-display font-black text-slate-900 text-lg sm:text-xl group-hover:scale-105 transition-transform">
+        A
+       </div>
+       <div class="leading-tight">
+        <span class="font-display font-bold text-sm sm:text-base text-white block" id="navBrand">AMİNE YAPI</span> <span class="text-[10px] sm:text-xs text-amber-500/80 tracking-[0.2em] uppercase">İnşaat</span>
+       </div></a>
+      <div class="hidden md:flex items-center gap-8">
+       <a href="#hero" class="nav-link text-sm text-gray-300 hover:text-amber-400 transition-colors">Ana Sayfa</a> <a href="#about" class="nav-link text-sm text-gray-300 hover:text-amber-400 transition-colors">Hakkımızda</a> <a href="#services" class="nav-link text-sm text-gray-300 hover:text-amber-400 transition-colors">Hizmetler</a> <a href="#projects" class="nav-link text-sm text-gray-300 hover:text-amber-400 transition-colors">Projeler</a> <a href="#contact" class="nav-link text-sm text-gray-300 hover:text-amber-400 transition-colors">İletişim</a> <a href="#contact" class="btn-shine bg-gradient-to-r from-amber-600 to-yellow-600 text-slate-900 font-semibold px-5 py-2.5 rounded-lg text-sm hover:from-amber-500 hover:to-yellow-500 transition-all">Teklif Al</a>
+      </div><button class="md:hidden text-gray-300 p-2" onclick="toggleMobileMenu()" aria-label="Menü"> <i data-lucide="menu" id="menuIcon" class="w-6 h-6"></i> </button>
+     </div>
+     <div class="mobile-menu md:hidden" id="mobileMenu">
+      <div class="pb-4 flex flex-col gap-3">
+       <a href="#hero" onclick="closeMobileMenu()" class="text-gray-300 hover:text-amber-400 py-2">Ana Sayfa</a> <a href="#about" onclick="closeMobileMenu()" class="text-gray-300 hover:text-amber-400 py-2">Hakkımızda</a> <a href="#services" onclick="closeMobileMenu()" class="text-gray-300 hover:text-amber-400 py-2">Hizmetler</a> <a href="#projects" onclick="closeMobileMenu()" class="text-gray-300 hover:text-amber-400 py-2">Projeler</a> <a href="#contact" onclick="closeMobileMenu()" class="text-gray-300 hover:text-amber-400 py-2">İletişim</a> <a href="#contact" onclick="closeMobileMenu()" class="btn-shine bg-gradient-to-r from-amber-600 to-yellow-600 text-slate-900 font-semibold px-5 py-2.5 rounded-lg text-sm text-center">Teklif Al</a>
+      </div>
+     </div>
+    </div>
+   </nav><!-- Hero Section -->
+   <header class="hero-bg relative" id="hero" style="min-height:100%;">
+    <div class="grid-overlay"></div>
+    <div class="geo-shape w-32 h-32 rounded-full top-[20%] left-[10%]" style="animation-delay:0s;"></div>
+    <div class="geo-shape w-20 h-20 top-[60%] right-[15%]" style="animation-delay:5s;"></div>
+    <div class="geo-shape w-16 h-16 rounded-full bottom-[20%] left-[40%]" style="animation-delay:10s;"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center" style="min-height:100%; padding-top:120px; padding-bottom:80px;">
+     <div class="max-w-3xl">
+      <div class="flex items-center gap-3 mb-6 reveal" data-delay="0">
+       <div class="gold-line"></div><span class="text-amber-500 text-sm tracking-[0.15em] uppercase font-medium">Amine Yapı İnşaat</span>
+      </div>
+      <h1 class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.1] mb-6 reveal" data-delay="100" id="heroTitle">Güvenin Temeli,<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-yellow-300">Geleceğin Yapısı</span></h1>
+      <p class="text-gray-400 text-base sm:text-lg md:text-xl max-w-xl mb-10 leading-relaxed reveal" data-delay="200" id="heroSubtitle">25 yıllık tecrübe ile konut, ticari ve endüstriyel projelerde güvenilir çözümler sunuyoruz.</p>
+      <div class="flex flex-col sm:flex-row gap-4 reveal" data-delay="300">
+       <a href="#projects" class="btn-shine bg-gradient-to-r from-amber-600 to-yellow-600 text-slate-900 font-bold px-8 py-4 rounded-xl text-base hover:from-amber-500 hover:to-yellow-500 transition-all inline-flex items-center justify-center gap-2"> Projelerimizi Keşfet <i data-lucide="arrow-right" class="w-5 h-5"></i> </a> <a href="#contact" class="border border-amber-600/40 text-amber-400 font-semibold px-8 py-4 rounded-xl text-base hover:bg-amber-600/10 transition-all inline-flex items-center justify-center gap-2"> <i data-lucide="phone" class="w-5 h-5"></i> Bizi Arayın </a>
+      </div>
+     </div><!-- Stats strip -->
+     <div class="mt-16 sm:mt-24 grid grid-cols-2 md:grid-cols-4 gap-4 reveal" data-delay="400">
+      <div class="bg-white/5 border border-white/10 rounded-xl p-5 text-center backdrop-blur-sm">
+       <div class="stat-number font-display text-3xl sm:text-4xl font-bold text-amber-400" data-target="25">
+        0
+       </div>
+       <div class="text-gray-400 text-sm mt-1">
+        Yıllık Tecrübe
+       </div>
+      </div>
+      <div class="bg-white/5 border border-white/10 rounded-xl p-5 text-center backdrop-blur-sm">
+       <div class="stat-number font-display text-3xl sm:text-4xl font-bold text-amber-400" data-target="180">
+        0
+       </div>
+       <div class="text-gray-400 text-sm mt-1">
+        Tamamlanan Proje
+       </div>
+      </div>
+      <div class="bg-white/5 border border-white/10 rounded-xl p-5 text-center backdrop-blur-sm">
+       <div class="stat-number font-display text-3xl sm:text-4xl font-bold text-amber-400" data-target="350">
+        0
+       </div>
+       <div class="text-gray-400 text-sm mt-1">
+        Mutlu Müşteri
+       </div>
+      </div>
+      <div class="bg-white/5 border border-white/10 rounded-xl p-5 text-center backdrop-blur-sm">
+       <div class="stat-number font-display text-3xl sm:text-4xl font-bold text-amber-400" data-target="45">
+        0
+       </div>
+       <div class="text-gray-400 text-sm mt-1">
+        Uzman Kadro
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 scroll-indicator">
+     <i data-lucide="chevron-down" class="w-6 h-6 text-amber-500/60"></i>
+    </div>
+   </header><!-- About Section -->
+   <section class="section-darker py-20 sm:py-28" id="about">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <div>
+       <div class="flex items-center gap-3 mb-4 reveal">
+        <div class="gold-line"></div><span class="text-amber-500 text-sm tracking-[0.15em] uppercase font-medium">Biz Kimiz</span>
+       </div>
+       <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6 reveal" id="aboutTitle">Hakkımızda</h2>
+       <p class="text-gray-400 leading-relaxed mb-6 reveal" id="aboutText">Amine Yapı İnşaat olarak 1999 yılından bu yana Türkiye'nin dört bir yanında konut, ticari ve endüstriyel projeler gerçekleştiriyoruz. Kalite, güven ve zamanında teslimat ilkelerimizle sektörde öncü konumda yer alıyoruz.</p>
+       <p class="text-gray-400 leading-relaxed mb-8 reveal">Her projemizde en yüksek mühendislik standartlarını uygulayarak, depreme dayanıklı, enerji verimli ve estetik yapılar inşa ediyoruz. Müşteri memnuniyeti bizim en büyük referansımızdır.</p>
+       <div class="grid grid-cols-2 gap-4 reveal">
+        <div class="flex items-center gap-3">
+         <div class="w-10 h-10 rounded-lg bg-amber-600/15 flex items-center justify-center"><i data-lucide="shield-check" class="w-5 h-5 text-amber-400"></i>
+         </div><span class="text-sm text-gray-300">ISO 9001 Sertifikalı</span>
+        </div>
+        <div class="flex items-center gap-3">
+         <div class="w-10 h-10 rounded-lg bg-amber-600/15 flex items-center justify-center"><i data-lucide="award" class="w-5 h-5 text-amber-400"></i>
+         </div><span class="text-sm text-gray-300">Ödüllü Projeler</span>
+        </div>
+        <div class="flex items-center gap-3">
+         <div class="w-10 h-10 rounded-lg bg-amber-600/15 flex items-center justify-center"><i data-lucide="hard-hat" class="w-5 h-5 text-amber-400"></i>
+         </div><span class="text-sm text-gray-300">Uzman Mühendisler</span>
+        </div>
+        <div class="flex items-center gap-3">
+         <div class="w-10 h-10 rounded-lg bg-amber-600/15 flex items-center justify-center"><i data-lucide="clock" class="w-5 h-5 text-amber-400"></i>
+         </div><span class="text-sm text-gray-300">Zamanında Teslimat</span>
+        </div>
+       </div>
+      </div>
+      <div class="reveal">
+       <div class="relative">
+        <div class="bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl p-1">
+         <div class="bg-gradient-to-br from-slate-700/50 to-slate-800/50 rounded-2xl overflow-hidden aspect-[4/3] flex items-center justify-center relative">
+          <!-- Construction illustration via SVG -->
+          <svg viewbox="0 0 400 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+           <defs>
+            <lineargradient id="sky" x1="0" y1="0" x2="0" y2="1">
+             <stop offset="0%" stop-color="#1e293b" />
+             <stop offset="100%" stop-color="#0f172a" />
+            </lineargradient>
+            <lineargradient id="bldg1" x1="0" y1="0" x2="0" y2="1">
+             <stop offset="0%" stop-color="#ca8a04" />
+             <stop offset="100%" stop-color="#92400e" />
+            </lineargradient>
+           </defs> <rect width="400" height="300" fill="url(#sky)" /> <!-- Buildings --> <rect x="40" y="100" width="60" height="200" rx="4" fill="#334155" /> <rect x="45" y="110" width="12" height="16" rx="2" fill="#ca8a04" opacity="0.3" /> <rect x="63" y="110" width="12" height="16" rx="2" fill="#ca8a04" opacity="0.5" /> <rect x="81" y="110" width="12" height="16" rx="2" fill="#ca8a04" opacity="0.2" /> <rect x="45" y="135" width="12" height="16" rx="2" fill="#ca8a04" opacity="0.6" /> <rect x="63" y="135" width="12" height="16" rx="2" fill="#ca8a04" opacity="0.3" /> <rect x="81" y="135" width="12" height="16" rx="2" fill="#ca8a04" opacity="0.4" /> <rect x="45" y="160" width="12" height="16" rx="2" fill="#ca8a04" opacity="0.2" /> <rect x="63" y="160" width="12" height="16" rx="2" fill="#ca8a04" opacity="0.7" /> <rect x="81" y="160" width="12" height="16" rx="2" fill="#ca8a04" opacity="0.3" /> <rect x="45" y="185" width="12" height="16" rx="2" fill="#ca8a04" opacity="0.5" /> <rect x="63" y="185" width="12" height="16" rx="2" fill="#ca8a04" opacity="0.2" /> <rect x="81" y="185" width="12" height="16" rx="2" fill="#ca8a04" opacity="0.6" /> <!-- Main tower --> <rect x="130" y="50" width="80" height="250" rx="4" fill="url(#bldg1)" opacity="0.8" /> <rect x="138" y="62" width="14" height="20" rx="2" fill="#fef3c7" opacity="0.3" /> <rect x="158" y="62" width="14" height="20" rx="2" fill="#fef3c7" opacity="0.6" /> <rect x="178" y="62" width="14" height="20" rx="2" fill="#fef3c7" opacity="0.2" /> <rect x="138" y="92" width="14" height="20" rx="2" fill="#fef3c7" opacity="0.5" /> <rect x="158" y="92" width="14" height="20" rx="2" fill="#fef3c7" opacity="0.3" /> <rect x="178" y="92" width="14" height="20" rx="2" fill="#fef3c7" opacity="0.7" /> <rect x="138" y="122" width="14" height="20" rx="2" fill="#fef3c7" opacity="0.4" /> <rect x="158" y="122" width="14" height="20" rx="2" fill="#fef3c7" opacity="0.6" /> <rect x="178" y="122" width="14" height="20" rx="2" fill="#fef3c7" opacity="0.2" /> <rect x="138" y="152" width="14" height="20" rx="2" fill="#fef3c7" opacity="0.3" /> <rect x="158" y="152" width="14" height="20" rx="2" fill="#fef3c7" opacity="0.8" /> <rect x="178" y="152" width="14" height="20" rx="2" fill="#fef3c7" opacity="0.4" /> <!-- Crane --> <rect x="165" y="10" width="4" height="42" fill="#94a3b8" /> <rect x="120" y="10" width="90" height="4" fill="#94a3b8" /> <line x1="120" y1="14" x2="167" y2="48" stroke="#94a3b8" stroke-width="1.5" /> <line x1="210" y1="14" x2="169" y2="48" stroke="#94a3b8" stroke-width="1.5" /> <rect x="118" y="14" width="2" height="30" fill="#94a3b8" /> <!-- Third building --> <rect x="240" y="120" width="70" height="180" rx="4" fill="#475569" /> <rect x="248" y="132" width="12" height="16" rx="2" fill="#ca8a04" opacity="0.4" /> <rect x="266" y="132" width="12" height="16" rx="2" fill="#ca8a04" opacity="0.6" /> <rect x="284" y="132" width="12" height="16" rx="2" fill="#ca8a04" opacity="0.2" /> <rect x="248" y="158" width="12" height="16" rx="2" fill="#ca8a04" opacity="0.7" /> <rect x="266" y="158" width="12" height="16" rx="2" fill="#ca8a04" opacity="0.3" /> <rect x="284" y="158" width="12" height="16" rx="2" fill="#ca8a04" opacity="0.5" /> <rect x="248" y="184" width="12" height="16" rx="2" fill="#ca8a04" opacity="0.2" /> <rect x="266" y="184" width="12" height="16" rx="2" fill="#ca8a04" opacity="0.8" /> <rect x="284" y="184" width="12" height="16" rx="2" fill="#ca8a04" opacity="0.4" /> <!-- Small building --> <rect x="330" y="170" width="50" height="130" rx="4" fill="#334155" /> <rect x="338" y="180" width="10" height="14" rx="2" fill="#ca8a04" opacity="0.5" /> <rect x="354" y="180" width="10" height="14" rx="2" fill="#ca8a04" opacity="0.3" /> <rect x="338" y="202" width="10" height="14" rx="2" fill="#ca8a04" opacity="0.2" /> <rect x="354" y="202" width="10" height="14" rx="2" fill="#ca8a04" opacity="0.6" /> <!-- Ground --> <rect x="0" y="290" width="400" height="10" fill="#1e293b" />
+          </svg>
+         </div>
+        </div>
+        <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-gradient-to-br from-amber-600 to-yellow-600 rounded-2xl flex items-center justify-center">
+         <div class="text-center text-slate-900">
+          <div class="font-display font-bold text-2xl">
+           25
+          </div>
+          <div class="text-xs font-semibold">
+           YILLIK<br>
+            DENEYİM
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Services Section -->
+   <section class="section-dark py-20 sm:py-28" id="services">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16">
+      <div class="flex items-center gap-3 justify-center mb-4 reveal">
+       <div class="gold-line"></div><span class="text-amber-500 text-sm tracking-[0.15em] uppercase font-medium">Neler Yapıyoruz</span>
+       <div class="gold-line"></div>
+      </div>
+      <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white reveal" id="servicesTitle">Hizmetlerimiz</h2>
+     </div>
+     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+      <div class="service-card bg-gradient-to-b from-slate-800/80 to-slate-900/80 border border-slate-700/50 rounded-2xl p-7 reveal">
+       <div class="w-14 h-14 rounded-xl bg-amber-600/15 flex items-center justify-center mb-5">
+        <i data-lucide="building-2" class="w-7 h-7 text-amber-400"></i>
+       </div>
+       <h3 class="font-display text-xl font-bold text-white mb-3">Konut Projeleri</h3>
+       <p class="text-gray-400 text-sm leading-relaxed">Modern mimari anlayışla, depreme dayanıklı, enerji verimli konut projeleri tasarlıyor ve inşa ediyoruz.</p>
+      </div>
+      <div class="service-card bg-gradient-to-b from-slate-800/80 to-slate-900/80 border border-slate-700/50 rounded-2xl p-7 reveal">
+       <div class="w-14 h-14 rounded-xl bg-amber-600/15 flex items-center justify-center mb-5">
+        <i data-lucide="landmark" class="w-7 h-7 text-amber-400"></i>
+       </div>
+       <h3 class="font-display text-xl font-bold text-white mb-3">Ticari Yapılar</h3>
+       <p class="text-gray-400 text-sm leading-relaxed">Ofis binaları, alışveriş merkezleri ve iş merkezleri için fonksiyonel ve prestijli yapılar inşa ediyoruz.</p>
+      </div>
+      <div class="service-card bg-gradient-to-b from-slate-800/80 to-slate-900/80 border border-slate-700/50 rounded-2xl p-7 reveal">
+       <div class="w-14 h-14 rounded-xl bg-amber-600/15 flex items-center justify-center mb-5">
+        <i data-lucide="factory" class="w-7 h-7 text-amber-400"></i>
+       </div>
+       <h3 class="font-display text-xl font-bold text-white mb-3">Endüstriyel Tesisler</h3>
+       <p class="text-gray-400 text-sm leading-relaxed">Fabrika, depo ve üretim tesisleri için dayanıklı, verimli endüstriyel yapılar projelendiriyoruz.</p>
+      </div>
+      <div class="service-card bg-gradient-to-b from-slate-800/80 to-slate-900/80 border border-slate-700/50 rounded-2xl p-7 reveal">
+       <div class="w-14 h-14 rounded-xl bg-amber-600/15 flex items-center justify-center mb-5">
+        <i data-lucide="pencil-ruler" class="w-7 h-7 text-amber-400"></i>
+       </div>
+       <h3 class="font-display text-xl font-bold text-white mb-3">Mimari Tasarım</h3>
+       <p class="text-gray-400 text-sm leading-relaxed">Uzman mimarlarımızla estetik ve fonksiyonel tasarımlar oluşturuyor, hayallerinizi gerçeğe dönüştürüyoruz.</p>
+      </div>
+      <div class="service-card bg-gradient-to-b from-slate-800/80 to-slate-900/80 border border-slate-700/50 rounded-2xl p-7 reveal">
+       <div class="w-14 h-14 rounded-xl bg-amber-600/15 flex items-center justify-center mb-5">
+        <i data-lucide="wrench" class="w-7 h-7 text-amber-400"></i>
+       </div>
+       <h3 class="font-display text-xl font-bold text-white mb-3">Tadilat &amp; Restorasyon</h3>
+       <p class="text-gray-400 text-sm leading-relaxed">Mevcut yapılarınızı modernize ediyor, tarihi binaları özgün dokusunu koruyarak restore ediyoruz.</p>
+      </div>
+      <div class="service-card bg-gradient-to-b from-slate-800/80 to-slate-900/80 border border-slate-700/50 rounded-2xl p-7 reveal">
+       <div class="w-14 h-14 rounded-xl bg-amber-600/15 flex items-center justify-center mb-5">
+        <i data-lucide="hard-hat" class="w-7 h-7 text-amber-400"></i>
+       </div>
+       <h3 class="font-display text-xl font-bold text-white mb-3">Proje Yönetimi</h3>
+       <p class="text-gray-400 text-sm leading-relaxed">Projenizin başından sonuna kadar profesyonel yönetim, bütçe kontrolü ve kalite güvence hizmeti sunuyoruz.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Projects Section -->
+   <section class="section-slate py-20 sm:py-28" id="projects">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16">
+      <div class="flex items-center gap-3 justify-center mb-4 reveal">
+       <div class="gold-line"></div><span class="text-amber-500 text-sm tracking-[0.15em] uppercase font-medium">Portföyümüz</span>
+       <div class="gold-line"></div>
+      </div>
+      <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white reveal" id="projectsTitle">Projelerimiz</h2>
+     </div>
+     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="project-card rounded-2xl overflow-hidden relative group cursor-pointer reveal">
+       <div class="aspect-[4/3] bg-gradient-to-br from-amber-900/40 to-slate-800 flex items-center justify-center">
+        <svg viewbox="0 0 120 90" class="w-2/3 opacity-60"><rect x="20" y="20" width="35" height="70" rx="3" fill="#ca8a04" opacity="0.6" /><rect x="65" y="35" width="35" height="55" rx="3" fill="#d97706" opacity="0.5" /><rect x="25" y="28" width="8" height="10" rx="1" fill="#fef3c7" opacity="0.4" /><rect x="38" y="28" width="8" height="10" rx="1" fill="#fef3c7" opacity="0.6" /><rect x="25" y="45" width="8" height="10" rx="1" fill="#fef3c7" opacity="0.5" /><rect x="38" y="45" width="8" height="10" rx="1" fill="#fef3c7" opacity="0.3" /><rect x="70" y="43" width="8" height="10" rx="1" fill="#fef3c7" opacity="0.4" /><rect x="83" y="43" width="8" height="10" rx="1" fill="#fef3c7" opacity="0.6" />
+        </svg>
+       </div>
+       <div class="project-overlay absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent flex flex-col justify-end p-6">
+        <span class="text-amber-400 text-xs font-medium tracking-wider uppercase mb-1">Konut</span>
+        <h3 class="font-display text-xl font-bold text-white">Amine Residence</h3>
+        <p class="text-gray-300 text-sm mt-1">Ankara • 120 Daire • 2023</p>
+       </div>
+      </div>
+      <div class="project-card rounded-2xl overflow-hidden relative group cursor-pointer reveal">
+       <div class="aspect-[4/3] bg-gradient-to-br from-slate-700/60 to-slate-800 flex items-center justify-center">
+        <svg viewbox="0 0 120 90" class="w-2/3 opacity-60"><rect x="15" y="10" width="90" height="80" rx="4" fill="#475569" opacity="0.7" /><rect x="22" y="20" width="76" height="30" rx="2" fill="#334155" /><rect x="30" y="60" width="14" height="20" rx="2" fill="#ca8a04" opacity="0.4" /><rect x="52" y="60" width="14" height="20" rx="2" fill="#ca8a04" opacity="0.6" /><rect x="74" y="60" width="14" height="20" rx="2" fill="#ca8a04" opacity="0.3" /><rect x="28" y="26" width="16" height="18" rx="1" fill="#ca8a04" opacity="0.3" /><rect x="50" y="26" width="16" height="18" rx="1" fill="#ca8a04" opacity="0.5" /><rect x="72" y="26" width="16" height="18" rx="1" fill="#ca8a04" opacity="0.4" />
+        </svg>
+       </div>
+       <div class="project-overlay absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent flex flex-col justify-end p-6">
+        <span class="text-amber-400 text-xs font-medium tracking-wider uppercase mb-1">Ticari</span>
+        <h3 class="font-display text-xl font-bold text-white">Amine Plaza İş Merkezi</h3>
+        <p class="text-gray-300 text-sm mt-1">İstanbul • 15.000 m² • 2022</p>
+       </div>
+      </div>
+      <div class="project-card rounded-2xl overflow-hidden relative group cursor-pointer reveal">
+       <div class="aspect-[4/3] bg-gradient-to-br from-emerald-900/30 to-slate-800 flex items-center justify-center">
+        <svg viewbox="0 0 120 90" class="w-2/3 opacity-60"><rect x="10" y="40" width="100" height="50" rx="3" fill="#334155" opacity="0.7" /><polygon points="60,10 10,40 110,40" fill="#475569" opacity="0.6" /><rect x="25" y="52" width="10" height="14" rx="1" fill="#ca8a04" opacity="0.5" /><rect x="45" y="52" width="10" height="14" rx="1" fill="#ca8a04" opacity="0.3" /><rect x="65" y="52" width="10" height="14" rx="1" fill="#ca8a04" opacity="0.6" /><rect x="85" y="52" width="10" height="14" rx="1" fill="#ca8a04" opacity="0.4" /><rect x="48" y="68" width="24" height="22" rx="2" fill="#ca8a04" opacity="0.3" />
+        </svg>
+       </div>
+       <div class="project-overlay absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent flex flex-col justify-end p-6">
+        <span class="text-amber-400 text-xs font-medium tracking-wider uppercase mb-1">Villa</span>
+        <h3 class="font-display text-xl font-bold text-white">Amine Villaları</h3>
+        <p class="text-gray-300 text-sm mt-1">Antalya • 24 Villa • 2024</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Testimonials -->
+   <section class="section-darker py-20 sm:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16">
+      <div class="flex items-center gap-3 justify-center mb-4 reveal">
+       <div class="gold-line"></div><span class="text-amber-500 text-sm tracking-[0.15em] uppercase font-medium">Referanslar</span>
+       <div class="gold-line"></div>
+      </div>
+      <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white reveal">Müşterilerimiz Ne Diyor?</h2>
+     </div>
+     <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-slate-800/50 border border-slate-700/50 rounded-2xl p-7 reveal">
+       <div class="flex gap-1 mb-4">
+        <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i> <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i> <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i> <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i> <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+       </div>
+       <p class="text-gray-300 text-sm leading-relaxed mb-5">"Amine Yapı ile çalışmak gerçek bir ayrıcalık. Projemiz zamanında ve bütçe dahilinde teslim edildi. Kaliteden hiç ödün verilmedi."</p>
+       <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-amber-600/20 flex items-center justify-center font-display font-bold text-amber-400">
+         M
+        </div>
+        <div>
+         <div class="text-white font-medium text-sm">
+          Mehmet Yıldız
+         </div>
+         <div class="text-gray-500 text-xs">
+          Amine Residence Sakini
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="bg-slate-800/50 border border-slate-700/50 rounded-2xl p-7 reveal">
+       <div class="flex gap-1 mb-4">
+        <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i> <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i> <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i> <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i> <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+       </div>
+       <p class="text-gray-300 text-sm leading-relaxed mb-5">"Ofis binamız için Amine Yapı'yı tercih ettik. Profesyonel ekipleri ve şeffaf iletişimleri ile güven veriyorlar."</p>
+       <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-amber-600/20 flex items-center justify-center font-display font-bold text-amber-400">
+         A
+        </div>
+        <div>
+         <div class="text-white font-medium text-sm">
+          Ayşe Kara
+         </div>
+         <div class="text-gray-500 text-xs">
+          Plaza İş Merkezi Yöneticisi
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="bg-slate-800/50 border border-slate-700/50 rounded-2xl p-7 reveal">
+       <div class="flex gap-1 mb-4">
+        <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i> <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i> <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i> <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i> <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+       </div>
+       <p class="text-gray-300 text-sm leading-relaxed mb-5">"Villamızın her detayında kalite hissediliyor. Amine Yapı ekibine teşekkür ederiz. Kesinlikle tavsiye ediyoruz."</p>
+       <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-amber-600/20 flex items-center justify-center font-display font-bold text-amber-400">
+         H
+        </div>
+        <div>
+         <div class="text-white font-medium text-sm">
+          Hakan Demir
+         </div>
+         <div class="text-gray-500 text-xs">
+          Amine Villaları Sahibi
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section class="section-dark py-20 sm:py-28" id="contact">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16">
+      <div class="flex items-center gap-3 justify-center mb-4 reveal">
+       <div class="gold-line"></div><span class="text-amber-500 text-sm tracking-[0.15em] uppercase font-medium">İletişim</span>
+       <div class="gold-line"></div>
+      </div>
+      <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white reveal" id="contactTitle">Bizimle İletişime Geçin</h2>
+     </div>
+     <div class="grid lg:grid-cols-5 gap-8 lg:gap-12">
+      <!-- Contact Info -->
+      <div class="lg:col-span-2 space-y-6">
+       <div class="bg-slate-800/50 border border-slate-700/50 rounded-2xl p-6 reveal">
+        <div class="flex items-start gap-4">
+         <div class="w-12 h-12 rounded-xl bg-amber-600/15 flex items-center justify-center flex-shrink-0">
+          <i data-lucide="phone" class="w-5 h-5 text-amber-400"></i>
+         </div>
+         <div>
+          <h4 class="text-white font-semibold mb-1">Telefon</h4>
+          <p class="text-gray-400 text-sm" id="phoneText">+90 (312) 555 00 00</p>
+          <p class="text-gray-500 text-xs mt-1">Pzt-Cuma 08:00 - 18:00</p>
+         </div>
+        </div>
+       </div>
+       <div class="bg-slate-800/50 border border-slate-700/50 rounded-2xl p-6 reveal">
+        <div class="flex items-start gap-4">
+         <div class="w-12 h-12 rounded-xl bg-amber-600/15 flex items-center justify-center flex-shrink-0">
+          <i data-lucide="mail" class="w-5 h-5 text-amber-400"></i>
+         </div>
+         <div>
+          <h4 class="text-white font-semibold mb-1">E-posta</h4>
+          <p class="text-gray-400 text-sm" id="emailText">info@amineyapi.com</p>
+         </div>
+        </div>
+       </div>
+       <div class="bg-slate-800/50 border border-slate-700/50 rounded-2xl p-6 reveal">
+        <div class="flex items-start gap-4">
+         <div class="w-12 h-12 rounded-xl bg-amber-600/15 flex items-center justify-center flex-shrink-0">
+          <i data-lucide="map-pin" class="w-5 h-5 text-amber-400"></i>
+         </div>
+         <div>
+          <h4 class="text-white font-semibold mb-1">Adres</h4>
+          <p class="text-gray-400 text-sm" id="addressText">Ankara, Türkiye</p>
+         </div>
+        </div>
+       </div>
+      </div><!-- Contact Form -->
+      <div class="lg:col-span-3 reveal">
+       <form class="bg-slate-800/50 border border-slate-700/50 rounded-2xl p-6 sm:p-8 space-y-5" id="contactForm">
+        <div class="grid sm:grid-cols-2 gap-5">
+         <div>
+          <label for="fname" class="block text-sm text-gray-300 mb-2 font-medium">Ad Soyad</label> <input type="text" id="fname" required class="w-full bg-slate-900/60 border border-slate-600/50 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/30 transition text-sm" placeholder="Adınız Soyadınız">
+         </div>
+         <div>
+          <label for="femail" class="block text-sm text-gray-300 mb-2 font-medium">E-posta</label> <input type="email" id="femail" required class="w-full bg-slate-900/60 border border-slate-600/50 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/30 transition text-sm" placeholder="ornek@mail.com">
+         </div>
+        </div>
+        <div>
+         <label for="fphone" class="block text-sm text-gray-300 mb-2 font-medium">Telefon</label> <input type="tel" id="fphone" class="w-full bg-slate-900/60 border border-slate-600/50 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/30 transition text-sm" placeholder="+90 (5XX) XXX XX XX">
+        </div>
+        <div>
+         <label for="fsubject" class="block text-sm text-gray-300 mb-2 font-medium">Konu</label> <select id="fsubject" class="w-full bg-slate-900/60 border border-slate-600/50 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/30 transition text-sm"> <option value="" class="bg-slate-900">Konu Seçiniz</option> <option value="konut" class="bg-slate-900">Konut Projesi</option> <option value="ticari" class="bg-slate-900">Ticari Proje</option> <option value="tadilat" class="bg-slate-900">Tadilat/Restorasyon</option> <option value="diger" class="bg-slate-900">Diğer</option> </select>
+        </div>
+        <div>
+         <label for="fmessage" class="block text-sm text-gray-300 mb-2 font-medium">Mesajınız</label> <textarea id="fmessage" rows="4" required class="w-full bg-slate-900/60 border border-slate-600/50 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/30 transition text-sm resize-none" placeholder="Projeniz hakkında bilgi verin..."></textarea>
+        </div><button type="submit" class="btn-shine w-full bg-gradient-to-r from-amber-600 to-yellow-600 text-slate-900 font-bold py-4 rounded-xl text-base hover:from-amber-500 hover:to-yellow-500 transition-all flex items-center justify-center gap-2" id="submitBtn"> <i data-lucide="send" class="w-5 h-5"></i> Mesaj Gönder </button>
+        <div id="formSuccess" class="hidden text-center py-3 bg-emerald-900/30 border border-emerald-700/40 rounded-xl text-emerald-400 text-sm font-medium">
+         ✓ Mesajınız başarıyla gönderildi! En kısa sürede size dönüş yapacağız.
+        </div>
+       </form>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="section-darker border-t border-slate-800 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
+      <div>
+       <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 bg-gradient-to-br from-yellow-500 to-amber-700 rounded-lg flex items-center justify-center font-display font-black text-slate-900 text-lg">
+         A
+        </div>
+        <div class="leading-tight">
+         <span class="font-display font-bold text-white text-sm block">AMİNE YAPI</span> <span class="text-[10px] text-amber-500/80 tracking-[0.2em] uppercase">İnşaat</span>
+        </div>
+       </div>
+       <p class="text-gray-500 text-sm leading-relaxed">Güvenin temeli, geleceğin yapısı. 25 yıldır Türkiye'nin dört bir yanında kaliteli projeler inşa ediyoruz.</p>
+      </div>
+      <div>
+       <h4 class="text-white font-semibold mb-4">Hızlı Bağlantılar</h4>
+       <ul class="space-y-2">
+        <li><a href="#hero" class="text-gray-400 text-sm hover:text-amber-400 transition-colors">Ana Sayfa</a></li>
+        <li><a href="#about" class="text-gray-400 text-sm hover:text-amber-400 transition-colors">Hakkımızda</a></li>
+        <li><a href="#services" class="text-gray-400 text-sm hover:text-amber-400 transition-colors">Hizmetler</a></li>
+        <li><a href="#projects" class="text-gray-400 text-sm hover:text-amber-400 transition-colors">Projeler</a></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="text-white font-semibold mb-4">Hizmetlerimiz</h4>
+       <ul class="space-y-2">
+        <li><span class="text-gray-400 text-sm">Konut Projeleri</span></li>
+        <li><span class="text-gray-400 text-sm">Ticari Yapılar</span></li>
+        <li><span class="text-gray-400 text-sm">Endüstriyel Tesisler</span></li>
+        <li><span class="text-gray-400 text-sm">Tadilat &amp; Restorasyon</span></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="text-white font-semibold mb-4">Bize Ulaşın</h4>
+       <ul class="space-y-2">
+        <li class="flex items-center gap-2 text-gray-400 text-sm"><i data-lucide="phone" class="w-4 h-4 text-amber-500/60"></i> <span id="footerPhone">+90 (312) 555 00 00</span></li>
+        <li class="flex items-center gap-2 text-gray-400 text-sm"><i data-lucide="mail" class="w-4 h-4 text-amber-500/60"></i> <span id="footerEmail">info@amineyapi.com</span></li>
+        <li class="flex items-center gap-2 text-gray-400 text-sm"><i data-lucide="map-pin" class="w-4 h-4 text-amber-500/60"></i> <span id="footerAddress">Ankara, Türkiye</span></li>
+       </ul>
+      </div>
+     </div>
+     <div class="border-t border-slate-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-gray-500 text-sm">© 2024 Amine Yapı İnşaat. Tüm hakları saklıdır.</p>
+      <div class="flex gap-4">
+       <a href="#" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-amber-600/20 flex items-center justify-center transition-colors"><i data-lucide="facebook" class="w-4 h-4 text-gray-400 hover:text-amber-400"></i></a> <a href="#" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-amber-600/20 flex items-center justify-center transition-colors"><i data-lucide="instagram" class="w-4 h-4 text-gray-400 hover:text-amber-400"></i></a> <a href="#" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-amber-600/20 flex items-center justify-center transition-colors"><i data-lucide="twitter" class="w-4 h-4 text-gray-400 hover:text-amber-400"></i></a> <a href="#" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-amber-600/20 flex items-center justify-center transition-colors"><i data-lucide="linkedin" class="w-4 h-4 text-gray-400 hover:text-amber-400"></i></a>
+      </div>
+     </div>
+    </div>
+   </footer>
+  </div><!-- end app-wrapper -->
+  <script>
+// Default config
+const defaultConfig = {
+  hero_title: 'Güvenin Temeli,<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-yellow-300">Geleceğin Yapısı</span>',
+  hero_subtitle: '25 yıllık tecrübe ile konut, ticari ve endüstriyel projelerde güvenilir çözümler sunuyoruz.',
+  about_title: 'Hakkımızda',
+  about_text: 'Amine Yapı İnşaat olarak 1999 yılından bu yana Türkiye\'nin dört bir yanında konut, ticari ve endüstriyel projeler gerçekleştiriyoruz. Kalite, güven ve zamanında teslimat ilkelerimizle sektörde öncü konumda yer alıyoruz.',
+  services_title: 'Hizmetlerimiz',
+  projects_title: 'Projelerimiz',
+  contact_title: 'Bizimle İletişime Geçin',
+  phone_number: '+90 (312) 555 00 00',
+  email_address: 'info@amineyapi.com',
+  address_text: 'Ankara, Türkiye',
+  background_color: '#0f172a',
+  surface_color: '#1e293b',
+  text_color: '#e2e8f0',
+  primary_action_color: '#ca8a04',
+  secondary_action_color: '#d97706',
+  font_family: 'Playfair Display',
+  font_size: 16
+};
+
+// Element SDK init
+if (window.elementSdk) {
+  window.elementSdk.init({
+    defaultConfig,
+    onConfigChange: async (config) => {
+      const c = { ...defaultConfig, ...config };
+
+      // Text updates
+      document.getElementById('heroTitle').innerHTML = c.hero_title;
+      document.getElementById('heroSubtitle').textContent = c.hero_subtitle;
+      document.getElementById('aboutTitle').textContent = c.about_title;
+      document.getElementById('aboutText').textContent = c.about_text;
+      document.getElementById('servicesTitle').textContent = c.services_title;
+      document.getElementById('projectsTitle').textContent = c.projects_title;
+      document.getElementById('contactTitle').textContent = c.contact_title;
+      document.getElementById('phoneText').textContent = c.phone_number;
+      document.getElementById('emailText').textContent = c.email_address;
+      document.getElementById('addressText').textContent = c.address_text;
+      document.getElementById('footerPhone').textContent = c.phone_number;
+      document.getElementById('footerEmail').textContent = c.email_address;
+      document.getElementById('footerAddress').textContent = c.address_text;
+
+      // Colors
+      document.documentElement.style.setProperty('--bg', c.background_color);
+      document.querySelectorAll('.section-dark').forEach(el => el.style.background = c.background_color);
+      document.querySelectorAll('.section-darker').forEach(el => el.style.background = mixColor(c.background_color, '#000', 0.3));
+      document.querySelectorAll('.section-slate').forEach(el => el.style.background = mixColor(c.background_color, '#000', 0.15));
+      document.getElementById('navbar').style.background = hexToRgba(c.background_color, 0.9);
+
+      document.querySelectorAll('.service-card, .bg-slate-800\\/50').forEach(el => {
+        el.style.background = hexToRgba(c.surface_color, 0.5);
+        el.style.borderColor = hexToRgba(c.surface_color, 0.5);
+      });
+
+      document.querySelectorAll('.text-white, h1, h2, h3, h4').forEach(el => {
+        if (!el.closest('.btn-shine') && !el.classList.contains('text-transparent')) {
+          el.style.color = c.text_color;
+        }
+      });
+
+      document.querySelectorAll('.text-amber-400, .text-amber-500').forEach(el => {
+        el.style.color = c.primary_action_color;
+      });
+
+      document.querySelectorAll('.gold-line').forEach(el => {
+        el.style.background = `linear-gradient(90deg, ${c.primary_action_color}, ${c.secondary_action_color})`;
+      });
+
+      document.querySelectorAll('.btn-shine').forEach(el => {
+        el.style.background = `linear-gradient(to right, ${c.primary_action_color}, ${c.secondary_action_color})`;
+      });
+
+      // Font
+      const fontStack = `${c.font_family}, Playfair Display, serif`;
+      document.querySelectorAll('.font-display').forEach(el => el.style.fontFamily = fontStack);
+
+      // Font size
+      const base = c.font_size;
+      document.querySelectorAll('p, span:not(.stat-number)').forEach(el => {
+        if (!el.closest('h1, h2, h3, h4')) el.style.fontSize = `${base * 0.875}px`;
+      });
+    },
+    mapToCapabilities: (config) => {
+      const c = { ...defaultConfig, ...config };
+      return {
+        recolorables: [
+          { get: () => c.background_color, set: v => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+          { get: () => c.surface_color, set: v => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+          { get: () => c.text_color, set: v => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+          { get: () => c.primary_action_color, set: v => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+          { get: () => c.secondary_action_color, set: v => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => c.font_family,
+          set: v => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+        },
+        fontSizeable: {
+          get: () => c.font_size,
+          set: v => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+        }
+      };
+    },
+    mapToEditPanelValues: (config) => {
+      const c = { ...defaultConfig, ...config };
+      return new Map([
+        ['hero_title', c.hero_title],
+        ['hero_subtitle', c.hero_subtitle],
+        ['about_title', c.about_title],
+        ['about_text', c.about_text],
+        ['services_title', c.services_title],
+        ['projects_title', c.projects_title],
+        ['contact_title', c.contact_title],
+        ['phone_number', c.phone_number],
+        ['email_address', c.email_address],
+        ['address_text', c.address_text]
+      ]);
+    }
+  });
+}
+
+// Helper functions
+function hexToRgba(hex, alpha) {
+  const r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+  return `rgba(${r},${g},${b},${alpha})`;
+}
+function mixColor(hex1, hex2, ratio) {
+  const r1=parseInt(hex1.slice(1,3),16), g1=parseInt(hex1.slice(3,5),16), b1=parseInt(hex1.slice(5,7),16);
+  const r2=parseInt(hex2.slice(1,3),16), g2=parseInt(hex2.slice(3,5),16), b2=parseInt(hex2.slice(5,7),16);
+  const r=Math.round(r1+(r2-r1)*ratio), g=Math.round(g1+(g2-g1)*ratio), b=Math.round(b1+(b2-b1)*ratio);
+  return `#${r.toString(16).padStart(2,'0')}${g.toString(16).padStart(2,'0')}${b.toString(16).padStart(2,'0')}`;
+}
+
+// Mobile menu
+function toggleMobileMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMobileMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+// Navbar scroll effect
+const wrapper = document.getElementById('appWrapper');
+wrapper.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', wrapper.scrollTop > 50);
+});
+
+// Reveal animations on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      const delay = parseInt(entry.target.dataset.delay || 0);
+      setTimeout(() => entry.target.classList.add('visible'), delay);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, root: wrapper });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Stats counter animation
+const statObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.stat-number').forEach(el => {
+        const target = parseInt(el.dataset.target);
+        let current = 0;
+        const step = Math.max(1, Math.floor(target / 60));
+        const interval = setInterval(() => {
+          current += step;
+          if (current >= target) { current = target; clearInterval(interval); }
+          el.textContent = current + '+';
+        }, 25);
+      });
+      statObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3, root: wrapper });
+
+document.querySelectorAll('.reveal[data-delay="400"]').forEach(el => statObserver.observe(el));
+
+// Initialize Data SDK
+async function initDataSdk() {
+  const handler = {
+    onDataChanged(data) {
+      // Messages saved successfully
+    }
+  };
+  const result = await window.dataSdk.init(handler);
+  if (!result.isOk) {
+    console.error('Failed to init Data SDK');
+  }
+}
+initDataSdk();
+
+// Contact form
+document.getElementById('contactForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="animate-pulse">Gönderiliyor...</span>';
+
+  const name = document.getElementById('fname').value;
+  const email = document.getElementById('femail').value;
+  const phone = document.getElementById('fphone').value;
+  const subject = document.getElementById('fsubject').value;
+  const message = document.getElementById('fmessage').value;
+
+  const result = await window.dataSdk.create({
+    id: Date.now().toString(),
+    name: name,
+    email: email,
+    phone: phone,
+    subject: subject,
+    message: message,
+    createdAt: new Date().toISOString()
+  });
+
+  if (result.isOk) {
+    btn.disabled = false;
+    btn.innerHTML = '<i data-lucide="send" class="w-5 h-5"></i> Mesaj Gönder';
+    document.getElementById('formSuccess').classList.remove('hidden');
+    this.reset();
+    lucide.createIcons();
+    setTimeout(() => document.getElementById('formSuccess').classList.add('hidden'), 3000);
+  } else {
+    btn.disabled = false;
+    btn.innerHTML = '<i data-lucide="send" class="w-5 h-5"></i> Mesaj Gönder';
+    alert('Mesaj gönderilirken hata oluştu. Lütfen tekrar deneyin.');
+  }
+});
+
+// Init Lucide icons
+lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9dc40617c6c519a2',t:'MTc3MzQ5OTEyNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
